@@ -60,4 +60,14 @@
   .clean-section {
     @apply bg-white border border-[#EDE4D7];
   }
+
+  .hero-parallax-bg {
+    will-change: transform, opacity;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-parallax-bg {
+      transform: none !important;
+    }
+  }
 }
