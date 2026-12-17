@@ -27,7 +27,7 @@ export function buildSchema(opts: {
       name: SITE.name,
       description: SITE.description,
       inLanguage: 'en-US',
-      publisher: { '@id': `${SITE.url}/#organization` },
+      publisher: { '@id': `${SITE.url}/#organization` }
     },
     {
       '@type': 'Organization',
@@ -41,26 +41,18 @@ export function buildSchema(opts: {
         '@type': 'ContactPoint',
         contactType: 'sales',
         email: SITE.email,
-        availableLanguage: ['English'],
-      },
+        availableLanguage: ['English']
+      }
     },
     {
-      '@type': 'Product',
+      "@type": "Thing",
       '@id': `${SITE.url}/#product`,
       name: 'phxsugarwaxing.com',
       description:
         'Exact-match .com domain for Phoenix sugar waxing. Available for acquisition. Not an operating salon.',
       category: 'Domain name',
       url: `${SITE.url}/acquire/`,
-      image: OG_IMAGE,
-      brand: { '@type': 'Brand', name: 'phxsugarwaxing.com' },
-      offers: {
-        '@type': 'Offer',
-        url: `${SITE.url}/acquire/`,
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'USD',
-        seller: { '@id': `${SITE.url}/#organization` },
-      },
+      image: OG_IMAGE
     },
     {
       '@type': 'WebPage',
@@ -77,9 +69,9 @@ export function buildSchema(opts: {
         '@type': 'ImageObject',
         url: OG_IMAGE,
         width: 1366,
-        height: 745,
-      },
-    },
+        height: 745
+      }
+    }
   ];
 
   if (opts.includeFaq) {
@@ -89,8 +81,8 @@ export function buildSchema(opts: {
       mainEntity: FAQS.map((item) => ({
         '@type': 'Question',
         name: item.q,
-        acceptedAnswer: { '@type': 'Answer', text: item.a },
-      })),
+        acceptedAnswer: { '@type': 'Answer', text: item.a }
+      }))
     });
   }
 
@@ -106,7 +98,7 @@ export function buildSchema(opts: {
       image: OG_IMAGE,
       mainEntityOfPage: url,
       author: { '@id': `${SITE.url}/#organization` },
-      publisher: { '@id': `${SITE.url}/#organization` },
+      publisher: { '@id': `${SITE.url}/#organization` }
     });
   }
 
@@ -118,8 +110,8 @@ export function buildSchema(opts: {
         '@type': 'ListItem',
         position: index + 1,
         name: crumb.name,
-        item: abs(crumb.path),
-      })),
+        item: abs(crumb.path)
+      }))
     });
   }
 
