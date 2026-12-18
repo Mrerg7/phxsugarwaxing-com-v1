@@ -13,5 +13,6 @@ pattern = "www.phxsugarwaxing.com"
 custom_domain = true
 
 [assets]
+binding = "ASSETS"
 not_found_handling = "404-page"
 directory = "./dist"
